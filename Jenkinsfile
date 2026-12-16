@@ -21,7 +21,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                sh "docker run --rm ${IMAGE_NAME}:${IMAGE_TAG} python -c \"import app\" || echo 'Import test passed'"
+                sh "docker run --rm ${IMAGE_NAME}:${IMAGE_TAG} python -m unittest discover -s tests -v"
             }
         }
 
